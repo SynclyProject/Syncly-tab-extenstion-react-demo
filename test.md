@@ -4,8 +4,9 @@
 
 이 프로젝트는 **Syncly Tab Extension**의 기능을 테스트하기 위한 React 데모 애플리케이션입니다.
 
-- **Extension 원본 코드 위치**: `/Users/eeh/hee/Syncly-tab-extension`
-- **React 데모 코드 위치**: `/Users/eeh/hee/Syncly-tab-extenstion-react-demo`
+- **Extension 원본 코드 위치**: `https://github.com/SynclyProject/Syncly-tab-extension`
+- **React 데모 코드 위치**: `https://github.com/SynclyProject/Syncly-tab-extenstion-react-demo`
+
 
 ## 🎯 Extension 주요 기능
 
@@ -22,8 +23,8 @@ Syncly Tab Extension은 다음 기능을 제공합니다:
 Extension을 테스트하려면 반드시 Chrome에 설치해야 합니다.
 
 ```bash
-# Extension 코드 위치로 이동
-cd /Users/eeh/hee/Syncly-tab-extension
+# Extension 코드 git clone 필요
+https://github.com/SynclyProject/Syncly-tab-extension
 ```
 
 Chrome에서 Extension 설치:
@@ -31,7 +32,7 @@ Chrome에서 Extension 설치:
 1. Chrome 브라우저에서 `chrome://extensions` 접속
 2. 우측 상단 **"개발자 모드"** 활성화
 3. 좌측 상단 **"압축해제된 확장 프로그램 로드"** 클릭
-4. `/Users/eeh/hee/Syncly-tab-extension` 폴더 선택
+4. `Syncly-tab-extension` 폴더 선택
 5. Extension이 설치되면 ID를 확인 (예: `abcdefghijklmnop...`)
 
 ### 2. Extension ID 확인
@@ -39,7 +40,7 @@ Chrome에서 Extension 설치:
 설치 후 Extension ID를 확인하려면:
 
 - `chrome://extensions` 페이지에서 "Syncly Tab Extension" 카드의 ID 복사
-- React 앱이 자동으로 Extension ID를 감지하지만, 수동 확인 필요시 사용
+- 현재 React 앱이 자동으로 Extension ID를 감지하지만, 수동 확인 필요시 사용
 
 ## 🚀 React 데모 앱 실행
 
@@ -47,7 +48,7 @@ Chrome에서 Extension 설치:
 
 ```bash
 # React 데모 프로젝트로 이동
-cd /Users/eeh/hee/Syncly-tab-extenstion-react-demo/react-test-app
+cd /Syncly-tab-extenstion-react-demo/react-test-app
 
 # 의존성 설치 (최초 1회)
 npm install
@@ -70,7 +71,7 @@ http://localhost:3000
 
 ### 전제 조건
 
-- Spring API 서버가 `http://localhost:8080`에서 실행 중이어야 함
+- Spring API 서버가 production 사이트에서 실행중이어야함 `https://api.syncly-io.com`
 - JWT 토큰 필요 (Spring API 로그인 후 획득)
 - Chrome Extension 설치 완료
 
@@ -126,7 +127,7 @@ http://localhost:3000
 ### 주요 파일 설명
 
 ```
-/Users/eeh/hee/Syncly-tab-extension/
+/Syncly-tab-extension/
 ├── manifest.json          # Extension 설정 파일
 ├── background.js          # Background Service Worker (메인 로직)
 ├── content.js            # Content Script (웹 페이지 ↔ Extension 통신)
@@ -178,10 +179,10 @@ graph LR
 
 ### Extension 개발 모드 변경
 
-`/Users/eeh/hee/Syncly-tab-extension/background.js`의 8번째 줄:
+`/Syncly-tab-extension/background.js`의 8번째 줄:
 
 ```javascript
-const IS_PRODUCTION = false; // 배포 시 true로 변경
+const IS_PRODUCTION = false; // 배포 api로 테스트 시 true로 변경
 ```
 
 - `false`: `http://localhost:8080` 사용
@@ -192,7 +193,7 @@ const IS_PRODUCTION = false; // 배포 시 true로 변경
 `react-test-app/src/components/TabManager.jsx`의 5번째 줄:
 
 ```javascript
-const API_BASE_URL = 'http://localhost:8080'; // Spring API URL
+const API_BASE_URL = 'https://api.syncly-io.com'; // Spring API URL
 ```
 
 ## 📝 Extension 주요 함수
@@ -217,6 +218,8 @@ const API_BASE_URL = 'http://localhost:8080'; // Spring API URL
    - `chrome.storage.local.get()` 사용
 
 ## 🐛 트러블슈팅
+
+### 0. 우선 react 페이지랑 Chrome Extension을 모두 새로고침 하고 테스트 하세요
 
 ### 1. Extension ID를 찾을 수 없습니다
 
@@ -252,22 +255,14 @@ const API_BASE_URL = 'http://localhost:8080'; // Spring API URL
 
 **해결**:
 - Chrome 개발자 도구 → Extensions → Background page 콘솔 확인
-- Spring API 서버가 실행 중인지 확인 (`http://localhost:8080`)
+- Spring API 서버가 실행 중인지 확인
 - Network 탭에서 API 요청 확인
-
-## 📚 추가 문서
-
-Extension 원본 폴더의 추가 문서:
-
-- `/Users/eeh/hee/Syncly-tab-extension/INTEGRATION.md`: Extension 연동 가이드
-- `/Users/eeh/hee/Syncly-tab-extension/AUTH.md`: 인증 관련 문서
-- `/Users/eeh/hee/Syncly-tab-extension/TEST.md`: 테스트 가이드
 
 ## 🚦 빠른 시작 체크리스트
 
 - [ ] Chrome Extension 설치 (`chrome://extensions`)
 - [ ] Extension이 활성화되어 있는지 확인
-- [ ] Spring API 서버 실행 (`http://localhost:8080`)
+- [ ] Spring API 서버 실행
 - [ ] React 앱 실행 (`npm run dev`)
 - [ ] 브라우저에서 `http://localhost:3000` 접속
 - [ ] Extension 설치 상태 확인 (✅ 표시)
@@ -316,7 +311,4 @@ chrome.runtime.sendMessage(extensionId, {
 
 - **GET** `/api/workspaces/{workspaceId}/tabs-with-urls`: 워크스페이스 탭 조회
   - Headers: `Authorization: Bearer {token}`
-
----
-
-이 데모 코드를 통해 Syncly Tab Extension의 모든 기능을 테스트할 수 있습니다. 추가 질문이나 이슈는 개발팀에 문의하세요!
+  
